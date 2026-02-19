@@ -1,8 +1,8 @@
 :root {
-    --white: hsl(0, 100%, 100%);
     --purple-100: hsl(275, 100%, 97%);
     --purple-600: hsl(292, 16%, 49%);
     --purple-950: hsl(292, 42%, 14%);
+    --pinkish: #ad28eb;
 }
 
 * {
@@ -16,7 +16,7 @@ body {
     font-size: 16px;
     line-height: 1.5;
     min-height: 100vh;
-    background: var(--purple-100);
+    background: hsl(275, 45%, 86%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -36,20 +36,18 @@ body::before {
     background-image: url('assets/images/background-pattern-desktop.svg');
     background-repeat: no-repeat;
     background-size: cover;
-    z-index: 1;
 }
 
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 650px;
     position: relative;
-    z-index: 1;
 }
 
 .faq-card {
-    background: var(--white);
+    background: var(--purple-100);
     border-radius: 16px;
-    padding: 2.5rem 2rem;
+    padding: 3rem 3rem;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
@@ -57,7 +55,7 @@ body::before {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
 .faq-icon {
@@ -100,7 +98,7 @@ body::before {
 }
 
 .faq-question:hover {
-    color: hsl(292, 42%, 30%);
+    color: var(--pinkish);
 }
 
 .faq-question-text {
@@ -132,7 +130,6 @@ body::before {
 .faq-answer p {
     color: var(--purple-600);
     line-height: 1.6;
-    padding-right: 3rem;
 }
 
 .faq-item.active .faq-answer {
@@ -148,55 +145,49 @@ body::before {
 .attribution {
     font-size: 11px;
     text-align: center;
-    color: var(--purple-100);
+    color: var(--purple-600);
     margin-top: 2rem;
 }
 
 .attribution a {
-    color: hsl(275, 100%, 80%);
+    color: var(--purple-950);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .attribution a:hover {
-    color: var(--white);
+    color: var(--pinkish);
 }
 
 @media (max-width: 768px) {
+    body::before {
+        background-image: url('assets/images/background-pattern-mobile.svg');
+        height: 25%;
+    }
+
     body {
         padding: 1rem;
     }
 
     .faq-card {
-        padding: 1.5rem 1.25rem;
-    }
-
-    .faq-title {
-        font-size: 2rem;
-    }
-
-    .faq-icon {
-        width: 28px;
-        height: 28px;
-    }
-
-    .faq-header {
-        gap: 1rem;
-        margin-bottom: 1.5rem;
+        padding: 1.75rem;
     }
 
     .faq-question {
         font-size: 1rem;
-        gap: 1rem;
     }
 
     .faq-answer p {
-        font-size: 0.875rem;
-        padding-right: 0;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .faq-card {
+        padding: 2rem 1.5rem;
     }
 
-    .toggle-icon {
-        width: 24px;
-        height: 24px;
+    .faq-title {
+        font-size: 2.5rem;
     }
 }
